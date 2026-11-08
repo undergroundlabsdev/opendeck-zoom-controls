@@ -1,0 +1,260 @@
+[
+ {
+  "id": "mute",
+  "title": "Mute",
+  "group": "Meeting",
+  "icon": "zu"
+ },
+ {
+  "id": "video",
+  "title": "Camera",
+  "group": "Meeting",
+  "icon": "zv"
+ },
+ {
+  "id": "hand",
+  "title": "Raise hand",
+  "group": "Meeting",
+  "icon": "zh"
+ },
+ {
+  "id": "chat",
+  "title": "Chat",
+  "group": "Meeting",
+  "icon": "zc"
+ },
+ {
+  "id": "participants",
+  "title": "People",
+  "group": "Meeting",
+  "icon": null
+ },
+ {
+  "id": "react",
+  "title": "React",
+  "group": "Meeting",
+  "icon": null
+ },
+ {
+  "id": "share",
+  "title": "Share",
+  "group": "Meeting",
+  "icon": null
+ },
+ {
+  "id": "view",
+  "title": "View",
+  "group": "Meeting",
+  "icon": null
+ },
+ {
+  "id": "meetinginfo",
+  "title": "Info",
+  "group": "Meeting",
+  "icon": null
+ },
+ {
+  "id": "security",
+  "title": "Security",
+  "group": "Meeting",
+  "icon": null
+ },
+ {
+  "id": "notes",
+  "title": "Notes",
+  "group": "Meeting",
+  "icon": null
+ },
+ {
+  "id": "aicompanion",
+  "title": "AI",
+  "group": "Meeting",
+  "icon": null
+ },
+ {
+  "id": "audiosettings",
+  "title": "Audio set.",
+  "group": "Meeting",
+  "icon": null
+ },
+ {
+  "id": "videosettings",
+  "title": "Video set.",
+  "group": "Meeting",
+  "icon": null
+ },
+ {
+  "id": "moremeeting",
+  "title": "More",
+  "group": "Meeting",
+  "icon": null
+ },
+ {
+  "id": "record",
+  "title": "Record",
+  "group": "Meeting (More menu)",
+  "icon": "zr"
+ },
+ {
+  "id": "transcript",
+  "title": "Transcript",
+  "group": "Meeting (More menu)",
+  "icon": null
+ },
+ {
+  "id": "whiteboards",
+  "title": "Whiteboard",
+  "group": "Meeting (More menu)",
+  "icon": null
+ },
+ {
+  "id": "breakout",
+  "title": "Breakout",
+  "group": "Meeting (More menu)",
+  "icon": null
+ },
+ {
+  "id": "hosttools",
+  "title": "Host tools",
+  "group": "Meeting (More menu)",
+  "icon": null
+ },
+ {
+  "id": "docs",
+  "title": "Docs",
+  "group": "Meeting (More menu)",
+  "icon": null
+ },
+ {
+  "id": "settings",
+  "title": "Settings",
+  "group": "Meeting (More menu)",
+  "icon": null
+ },
+ {
+  "id": "lock",
+  "title": "Lock mtg",
+  "group": "Host tools",
+  "icon": "zlk"
+ },
+ {
+  "id": "waitingroom",
+  "title": "Waiting rm",
+  "group": "Host tools",
+  "icon": null
+ },
+ {
+  "id": "hangup",
+  "title": "Hang up",
+  "group": "Leave",
+  "icon": "zx"
+ },
+ {
+  "id": "endall",
+  "title": "End all",
+  "group": "Leave",
+  "icon": "zx"
+ },
+ {
+  "id": "newmeeting",
+  "title": "New mtg",
+  "group": "Main window",
+  "icon": "zn"
+ },
+ {
+  "id": "schedule",
+  "title": "Schedule",
+  "group": "Main window",
+  "icon": null
+ },
+ {
+  "id": "sharescreen",
+  "title": "Share scr.",
+  "group": "Main window",
+  "icon": null
+ },
+ {
+  "id": "answer",
+  "title": "Answer",
+  "group": "Incoming call",
+  "icon": "za"
+ },
+ {
+  "id": "decline",
+  "title": "Decline",
+  "group": "Incoming call",
+  "icon": "zd"
+ },
+ {
+  "id": "hold",
+  "title": "Hold",
+  "group": "Phone call",
+  "icon": "zo"
+ },
+ {
+  "id": "keypad",
+  "title": "Keypad",
+  "group": "Phone call",
+  "icon": "zk"
+ },
+ {
+  "id": "transfer",
+  "title": "Transfer",
+  "group": "Phone call",
+  "icon": "zt"
+ },
+ {
+  "id": "addcall",
+  "title": "Add call",
+  "group": "Phone call",
+  "icon": "zp"
+ },
+ {
+  "id": "meet",
+  "title": "Meet",
+  "group": "Phone call",
+  "icon": "zm"
+ },
+ {
+  "id": "phonerecord",
+  "title": "Rec call",
+  "group": "Phone call",
+  "icon": "zr"
+ },
+ {
+  "id": "phoneaudio",
+  "title": "Call audio",
+  "group": "Phone call",
+  "icon": null
+ },
+ {
+  "id": "phoneai",
+  "title": "Call AI",
+  "group": "Phone call",
+  "icon": null
+ },
+ {
+  "id": "park",
+  "title": "Park",
+  "group": "Phone call (More menu)",
+  "icon": null
+ },
+ {
+  "id": "mobile",
+  "title": "To mobile",
+  "group": "Phone call (More menu)",
+  "icon": null
+ },
+ {
+  "id": "e2ee",
+  "title": "Encrypt",
+  "group": "Phone call (More menu)",
+  "icon": null
+ },
+ {
+  "id": "invite",
+  "title": "Invite",
+  "group": "Phone call (More menu)",
+  "icon": null
+ }
+]

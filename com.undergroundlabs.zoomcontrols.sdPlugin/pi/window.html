@@ -1,0 +1,10 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Window action</title><link rel="stylesheet" href="pi.css">
+<script>const KEY = "mode", DEFAULT = "show";</script><script src="pi.js"></script></head>
+<body>
+  <label for="choice">Window action</label>
+  <select id="choice">
+    <option value="show">Bring to front</option><option value="max">Toggle maximize</option><option value="full">Toggle full screen</option><option value="min">Minimize</option>
+  </select>
+  <p class="note">Acts on the meeting window when you are in a meeting, otherwise the main Zoom window. Needs KDE Plasma (KWin).</p>
+</body></html>

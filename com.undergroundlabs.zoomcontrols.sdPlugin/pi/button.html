@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Zoom control</title><link rel="stylesheet" href="pi.css">
+<script>const KEY = "control", DEFAULT = "participants";</script><script src="pi.js"></script></head>
+<body>
+  <label for="choice">Zoom control</label>
+  <select id="choice">
+    <optgroup label="Meeting"><option value="mute">Mute</option><option value="video">Camera</option><option value="hand">Raise hand</option><option value="chat">Chat</option><option value="participants">People</option><option value="react">React</option><option value="share">Share</option><option value="view">View</option><option value="meetinginfo">Info</option><option value="security">Security</option><option value="notes">Notes</option><option value="aicompanion">AI</option><option value="audiosettings">Audio set.</option><option value="videosettings">Video set.</option><option value="moremeeting">More</option></optgroup>
+    <optgroup label="Meeting (More menu)"><option value="record">Record</option><option value="transcript">Transcript</option><option value="whiteboards">Whiteboard</option><option value="breakout">Breakout</option><option value="hosttools">Host tools</option><option value="docs">Docs</option><option value="settings">Settings</option></optgroup>
+    <optgroup label="Host tools"><option value="lock">Lock mtg</option><option value="waitingroom">Waiting rm</option></optgroup>
+    <optgroup label="Leave"><option value="hangup">Hang up</option><option value="endall">End all</option></optgroup>
+    <optgroup label="Main window"><option value="newmeeting">New mtg</option><option value="schedule">Schedule</option><option value="sharescreen">Share scr.</option></optgroup>
+    <optgroup label="Incoming call"><option value="answer">Answer</option><option value="decline">Decline</option></optgroup>
+    <optgroup label="Phone call"><option value="hold">Hold</option><option value="keypad">Keypad</option><option value="transfer">Transfer</option><option value="addcall">Add call</option><option value="meet">Meet</option><option value="phonerecord">Rec call</option><option value="phoneaudio">Call audio</option><option value="phoneai">Call AI</option></optgroup>
+    <optgroup label="Phone call (More menu)"><option value="park">Park</option><option value="mobile">To mobile</option><option value="e2ee">Encrypt</option><option value="invite">Invite</option></optgroup>
+  </select>
+  <p class="note">The key lights up when the control is available and shows its state where Zoom exposes one. Items from a &ldquo;More&rdquo; menu open that menu briefly. Requires Zoom started with accessibility on (use the Open Zoom key).</p>
+</body></html>

@@ -1,0 +1,232 @@
+{
+  "Name": "Zoom Controls",
+  "Version": "1.0.0",
+  "Author": "alienbaby",
+  "Description": "Keys that show Zoom Workplace's real state and press its own buttons on Linux: mute, camera, raise hand, chat, meetings, phone calls and more. Uses Linux accessibility (AT-SPI).",
+  "Category": "Zoom Controls",
+  "CategoryIcon": "imgs/category",
+  "Icon": "imgs/plugin",
+  "CodePath": "plugin.js",
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "6.0"
+  },
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    }
+  ],
+  "Nodejs": {
+    "Version": "20"
+  },
+  "UUID": "com.undergroundlabs.zoomcontrols",
+  "Actions": [
+    {
+      "Name": "Mute",
+      "UUID": "com.undergroundlabs.zoomcontrols.mute",
+      "Icon": "imgs/actions/mute",
+      "Tooltip": "Shows Zoom's mute state (meeting or phone call). Press to mute/unmute.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "imgs/actions/mute",
+          "TitleAlignment": "bottom",
+          "FontSize": "13"
+        }
+      ]
+    },
+    {
+      "Name": "Camera",
+      "UUID": "com.undergroundlabs.zoomcontrols.video",
+      "Icon": "imgs/actions/video",
+      "Tooltip": "Shows whether your camera is on in the meeting. Press to start/stop video.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "imgs/actions/video",
+          "TitleAlignment": "bottom",
+          "FontSize": "13"
+        }
+      ]
+    },
+    {
+      "Name": "Raise Hand",
+      "UUID": "com.undergroundlabs.zoomcontrols.hand",
+      "Icon": "imgs/actions/hand",
+      "Tooltip": "Shows whether your hand is raised. Press to raise/lower.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "imgs/actions/hand",
+          "TitleAlignment": "bottom",
+          "FontSize": "13"
+        }
+      ]
+    },
+    {
+      "Name": "Chat",
+      "UUID": "com.undergroundlabs.zoomcontrols.chat",
+      "Icon": "imgs/actions/chat",
+      "Tooltip": "Shows whether the meeting chat is open. Press to open/close it.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "imgs/actions/chat",
+          "TitleAlignment": "bottom",
+          "FontSize": "13"
+        }
+      ]
+    },
+    {
+      "Name": "New Meeting",
+      "UUID": "com.undergroundlabs.zoomcontrols.newmeeting",
+      "Icon": "imgs/actions/newmeeting",
+      "Tooltip": "Starts an instant meeting (New meeting, then Start).",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "imgs/actions/newmeeting",
+          "TitleAlignment": "bottom",
+          "FontSize": "13"
+        }
+      ]
+    },
+    {
+      "Name": "Answer Call",
+      "UUID": "com.undergroundlabs.zoomcontrols.answer",
+      "Icon": "imgs/actions/answer",
+      "Tooltip": "Lights up while a call is ringing. Press to accept.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "imgs/actions/answer",
+          "TitleAlignment": "bottom",
+          "FontSize": "13"
+        }
+      ]
+    },
+    {
+      "Name": "Decline Call",
+      "UUID": "com.undergroundlabs.zoomcontrols.decline",
+      "Icon": "imgs/actions/decline",
+      "Tooltip": "Lights up while a call is ringing. Press to decline.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "imgs/actions/decline",
+          "TitleAlignment": "bottom",
+          "FontSize": "13"
+        }
+      ]
+    },
+    {
+      "Name": "Hang Up",
+      "UUID": "com.undergroundlabs.zoomcontrols.hangup",
+      "Icon": "imgs/actions/hangup",
+      "Tooltip": "Red in a meeting or call. Meeting: Leave meeting (never ends it for everyone). Phone: End call.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "imgs/actions/hangup",
+          "TitleAlignment": "bottom",
+          "FontSize": "13"
+        }
+      ]
+    },
+    {
+      "Name": "Hold Call",
+      "UUID": "com.undergroundlabs.zoomcontrols.hold",
+      "Icon": "imgs/actions/hold",
+      "Tooltip": "Phone call: shows hold state. Press to hold/unhold.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "imgs/actions/hold",
+          "TitleAlignment": "bottom",
+          "FontSize": "13"
+        }
+      ]
+    },
+    {
+      "Name": "Zoom Button",
+      "UUID": "com.undergroundlabs.zoomcontrols.button",
+      "Icon": "imgs/actions/button",
+      "Tooltip": "Any Zoom control: choose it in the key settings.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "imgs/actions/button",
+          "TitleAlignment": "bottom",
+          "FontSize": "13"
+        }
+      ],
+      "PropertyInspectorPath": "pi/button.html"
+    },
+    {
+      "Name": "Zoom Window",
+      "UUID": "com.undergroundlabs.zoomcontrols.window",
+      "Icon": "imgs/actions/window",
+      "Tooltip": "Bring Zoom to front, maximize, full screen or minimize (KDE Plasma).",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "imgs/actions/window",
+          "TitleAlignment": "bottom",
+          "FontSize": "13"
+        }
+      ],
+      "PropertyInspectorPath": "pi/window.html"
+    },
+    {
+      "Name": "Open Zoom",
+      "UUID": "com.undergroundlabs.zoomcontrols.open",
+      "Icon": "imgs/actions/open",
+      "Tooltip": "Starts Zoom with accessibility on (needed by the other keys), or brings it to the front.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "imgs/actions/open",
+          "TitleAlignment": "bottom",
+          "FontSize": "13"
+        }
+      ]
+    }
+  ]
+}
