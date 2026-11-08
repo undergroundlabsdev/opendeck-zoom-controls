@@ -13,6 +13,8 @@ Protocol
   stdin:  "press <control id>"   press that control
           "window <show|max|full|min>"   raise / maximize / full-screen / minimize Zoom (KDE)
           "launch"               start Zoom with accessibility on (or raise it)
+          "dial phone <number>"  speed dial a phone number through Zoom Phone
+          "dial meeting <id> [passcode]"   join a meeting by ID
           "state"                re-send the current state
 
 Zoom names buttons after what pressing them does: "Unmute" means you are muted,
@@ -437,6 +439,43 @@ def launch():
                      stderr=subprocess.DEVNULL, start_new_session=True)
 
 
+def dial_url(kind, target, passcode=""):
+    """Build the Zoom link for a speed dial, or None if the input is not valid.
+
+    phone:   zoomphonecall://+15551234567   (digits, optional leading +; spaces, dots,
+             dashes and brackets are ignored)
+    meeting: zoommtg://zoom.us/join?confno=<meeting ID>[&pwd=<passcode>]
+    """
+    if kind == "phone":
+        number = "".join(ch for ch in target if ch.isdigit() or ch == "+")
+        if not number or "+" in number[1:] or not 3 <= len(number.lstrip("+")) <= 15:
+            return None
+        return f"zoomphonecall://{number}"
+    if kind == "meeting":
+        confno = "".join(ch for ch in target if ch.isdigit())
+        if not 9 <= len(confno) <= 12:
+            return None
+        url = f"zoommtg://zoom.us/join?confno={confno}"
+        if passcode:
+            if not passcode.isalnum():
+                return None
+            url += f"&pwd={passcode}"
+        return url
+    return None
+
+
+def dial(kind, target, passcode=""):
+    """Speed dial: hand Zoom a call / join link. Zoom starts if needed (with accessibility on)."""
+    url = dial_url(kind, target, passcode)
+    if url is None:
+        return
+    exe = shutil.which("zoom") or ZOOM_BIN
+    env = dict(os.environ, QT_LINUX_ACCESSIBILITY_ALWAYS_ON="1")
+    # passed as an argument list, never through a shell
+    subprocess.Popen([exe, url], env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                     stderr=subprocess.DEVNULL, start_new_session=True)
+
+
 # ---------------------------------------------------------------- main loop
 def main():
     last = None
@@ -470,6 +509,8 @@ def main():
             window(cmd[1])
         elif cmd == ["launch"]:
             launch()
+        elif len(cmd) in (3, 4) and cmd[0] == "dial":
+            dial(*cmd[1:])
         elif cmd == ["state"]:
             emit_scan(force=True)
 

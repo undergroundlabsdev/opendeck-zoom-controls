@@ -227,6 +227,24 @@
           "FontSize": "13"
         }
       ]
+    },
+    {
+      "Name": "Speed Dial",
+      "UUID": "com.undergroundlabs.zoomcontrols.speeddial",
+      "Icon": "imgs/actions/speeddial",
+      "Tooltip": "Call a phone number through Zoom Phone, or join a meeting by ID. Set them in the key settings.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "pi/speeddial.html",
+      "States": [
+        {
+          "Image": "imgs/actions/speeddial",
+          "TitleAlignment": "bottom",
+          "FontSize": "13"
+        }
+      ]
     }
   ]
 }

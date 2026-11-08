@@ -89,6 +89,10 @@ function draw(context, force = false) {
     if (id === "window") {
         const m = WINDOW_MODES[(k.settings && k.settings.mode) || "show"] || WINDOW_MODES.show;
         shown = { image: img(m.image), title: m.title };
+    } else if (id === "speeddial") {
+        const st = k.settings || {};
+        const label = (st.label || "").trim() || (st.kind === "meeting" ? "Meeting" : "Speed dial");
+        shown = { image: img(st.kind === "meeting" ? "zsd-meeting" : "zsd-phone"), title: label };
     } else if (id === "open") {
         shown = { image: img("zl-ready"), title: state.zoom === "closed" ? "Open Zoom" : "Zoom" };
     } else {
@@ -110,11 +114,26 @@ function onPress(context) {
     const id = k.action.slice(PREFIX.length);
     if (id === "window") return helper.stdin.write(`window ${(k.settings && k.settings.mode) || "show"}\n`);
     if (id === "open") return helper.stdin.write("launch\n");
+    if (id === "speeddial") {
+        const cmd = speedDialCommand(k.settings || {});
+        return cmd ? helper.stdin.write(cmd + "\n") : send({ event: "showAlert", context });
+    }
     const control = controlFor(k);
     const value = state[control] || "na";
     const ok = PRESSABLE[control] ? PRESSABLE[control].includes(value) : !IDLE.has(value);
     if (!control || !ok) return send({ event: "showAlert", context });
     helper.stdin.write(`press ${control}\n`);
+}
+
+// Speed dial settings -> helper command (tokens cleaned so they cannot break the line protocol)
+function speedDialCommand(st) {
+    if (st.kind === "meeting") {
+        const id = String(st.meetingId || "").replace(/\D/g, "");
+        const pwd = String(st.passcode || "").replace(/[^A-Za-z0-9]/g, "");
+        return id ? `dial meeting ${id}${pwd ? " " + pwd : ""}` : null;
+    }
+    const number = String(st.number || "").replace(/[^0-9+]/g, "");
+    return number ? `dial phone ${number}` : null;
 }
 
 // ------------------------------------------------------------------ helper process
