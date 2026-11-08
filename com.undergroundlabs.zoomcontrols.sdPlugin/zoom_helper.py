@@ -27,6 +27,7 @@ once seen, so a call stays tracked when its view is hidden.
 """
 import json
 import os
+import re
 import select
 import shutil
 import subprocess
@@ -439,6 +440,84 @@ def launch():
                      stderr=subprocess.DEVNULL, start_new_session=True)
 
 
+DIRECTION = re.compile(r"\s(incoming|outgoing)\b")
+NUMBER = re.compile(r"\(?\+?\d[\d\s()+.-]*\d\)?")
+
+
+def call_history_rows(main):
+    """Phone tab call-history rows. Each row's name summarises the call:
+    "<name> <number, digits spaced> [<caller location>] incoming|outgoing [Missed] <date> ..."
+    """
+    rows = []
+
+    def walk_rows(node, depth=0):
+        for i in range(node.childCount):
+            try:
+                c = node.getChildAtIndex(i)
+            except Exception:
+                continue
+            if c is None:
+                continue
+            if c.childCount > 4 and DIRECTION.search(c.name or ""):
+                rows.append(c)
+                continue
+            if depth < 30:
+                walk_rows(c, depth + 1)
+
+    walk_rows(main)
+    return rows
+
+
+def parse_history_row(summary):
+    """("Jane Doe | Sales 2 4 3  incoming ...") -> ("Jane Doe | Sales", "243"); None if no number."""
+    m = DIRECTION.search(summary)
+    head = summary[:m.start()] if m else summary
+    for num in NUMBER.finditer(head):
+        digits = "".join(ch for ch in num.group() if ch.isdigit() or ch == "+")
+        if len(digits.lstrip("+")) < 3:
+            continue
+        name = head[:num.start()].strip()
+        if not name:                                  # outside caller: show the formatted number
+            d = digits.lstrip("+")
+            if len(d) == 11 and d.startswith("1"):
+                d = d[1:]
+            name = f"({d[:3]}) {d[3:6]}-{d[6:]}" if len(d) == 10 else digits
+            location = head[num.end():].strip()
+            if location and location.upper() != "WIRELESS CALLER":
+                name += f" ({location.title()})"
+        return name, digits
+    return None
+
+
+def read_contacts():
+    """People from Zoom Phone's call history as [{"name", "number"}], for the Speed Dial picker.
+
+    Zoom's Contacts tab is drawn by its built-in web view, which publishes nothing to
+    accessibility, so the Phone tab's call history (regular Qt) is the readable source.
+    Opens the Phone tab if its history is not loaded yet.
+    """
+    fs = frames() or []
+    main = next((f for f in fs if (f.name or "").startswith(MAIN_PREFIX)), None)
+    if main is None:
+        return []
+    rows = call_history_rows(main)
+    if not rows:
+        tab = next((c for c, _ in walk(main, True) if c.name == "Phone" and c.getRoleName() in ("push button", "button")), None)
+        if press(tab):
+            time.sleep(2.5)
+            rows = call_history_rows(main)
+    seen, out = set(), []
+    for row in rows:
+        try:
+            parsed = parse_history_row(row.name or "")
+        except Exception:
+            parsed = None
+        if parsed and parsed[1] not in seen:
+            seen.add(parsed[1])
+            out.append({"name": parsed[0], "number": parsed[1]})
+    return sorted(out, key=lambda c: c["name"].lower())
+
+
 def dial_url(kind, target, passcode=""):
     """Build the Zoom link for a speed dial, or None if the input is not valid.
 
@@ -511,6 +590,9 @@ def main():
             launch()
         elif len(cmd) in (3, 4) and cmd[0] == "dial":
             dial(*cmd[1:])
+        elif len(cmd) == 2 and cmd[0] == "contacts":
+            # reply tagged with the asking key's id so plugin.js can route it back
+            print(json.dumps({"type": "contacts", "for": cmd[1], "contacts": read_contacts()}), flush=True)
         elif cmd == ["state"]:
             emit_scan(force=True)
 

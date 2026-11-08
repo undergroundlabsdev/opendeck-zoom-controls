@@ -1,15 +1,21 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>Speed dial</title><link rel="stylesheet" href="pi.css">
 <style>input { width: 100%; box-sizing: border-box; padding: 4px; background: #3a3a3a; color: #eee; border: 1px solid #555; border-radius: 3px; }
-.row { margin-bottom: 6px; } .hide { display: none; }</style>
+.row { margin-bottom: 6px; } .hide { display: none; }
+button { width: 100%; padding: 5px; background: #4a4a4a; color: #eee; border: 1px solid #666; border-radius: 3px; cursor: pointer; margin-bottom: 4px; }</style>
 </head><body>
   <div class="row"><label for="label">Label on key</label><input id="label" placeholder="e.g. Mom"></div>
   <div class="row"><label for="kind">Dial</label>
     <select id="kind"><option value="phone">Phone number (Zoom Phone call)</option><option value="meeting">Meeting ID (join)</option></select></div>
-  <div class="row" id="phoneRow"><label for="number">Phone number</label><input id="number" placeholder="+1 555 123 4567" inputmode="tel"></div>
+  <div class="row" id="pickRow">
+    <button id="load" type="button">Load from Zoom call history</button>
+    <select id="pick" class="hide"><option value="">Choose a person&hellip;</option></select>
+    <p class="note" id="pickNote"></p>
+  </div>
+  <div class="row" id="phoneRow"><label for="number">Phone number or extension</label><input id="number" placeholder="+1 555 123 4567" inputmode="tel"></div>
   <div class="row hide" id="meetingRow"><label for="meetingId">Meeting ID</label><input id="meetingId" placeholder="123 4567 8901" inputmode="numeric">
     <label for="passcode">Passcode (optional)</label><input id="passcode"></div>
-  <p class="note">Pressing the key hands the number or meeting to Zoom, which dials or joins (starting Zoom first if needed). Phone calls need a Zoom Phone licence.</p>
+  <p class="note">The picker lists people from Zoom Phone&rsquo;s call history (Zoom&rsquo;s Contacts tab cannot be read). Loading it may switch Zoom to its Phone tab. Pressing the key hands the number or meeting to Zoom, which dials or joins (starting Zoom first if needed). Phone calls need a Zoom Phone licence.</p>
 <script>
 let websocket = null, uuid = null, settings = {};
 const FIELDS = ["label", "kind", "number", "meetingId", "passcode"];
@@ -24,13 +30,42 @@ function save() {
     if (websocket && websocket.readyState === 1)
         websocket.send(JSON.stringify({ event: "setSettings", context: uuid, payload: settings }));
 }
+let contacts = [], actionUUID = null;
+function loadContacts() {
+    document.getElementById("pickNote").textContent = "Reading Zoom call history\u2026";
+    websocket.send(JSON.stringify({ event: "sendToPlugin", action: actionUUID, context: uuid, payload: { cmd: "contacts" } }));
+}
+function gotContacts(list, error) {
+    contacts = list || [];
+    const pick = document.getElementById("pick");
+    pick.length = 1;
+    contacts.forEach((c, i) => { const o = document.createElement("option"); o.value = i; o.textContent = c.name + "  \u00b7  " + c.number; pick.add(o); });
+    pick.classList.toggle("hide", contacts.length === 0);
+    document.getElementById("pickNote").textContent = error ? "Zoom Controls is not running." :
+        contacts.length ? contacts.length + " people found." : "No call history found (is Zoom open, with accessibility on?).";
+}
+function picked() {
+    const c = contacts[document.getElementById("pick").value];
+    if (!c) return;
+    document.getElementById("kind").value = "phone";
+    document.getElementById("number").value = c.number;
+    document.getElementById("label").value = c.name.replace(/\s*\|.*$/, "").slice(0, 14);
+    save();
+}
 function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, inActionInfo) {
     uuid = inUUID;
     try { settings = (JSON.parse(inActionInfo).payload || {}).settings || {}; } catch (e) { settings = {}; }
     FIELDS.forEach(f => { const el = document.getElementById(f); el.value = settings[f] || (f === "kind" ? "phone" : ""); el.oninput = el.onchange = save; });
     showRows();
     websocket = new WebSocket("ws://localhost:" + inPort);
+    try { actionUUID = JSON.parse(inActionInfo).action; } catch (e) {}
     websocket.onopen = () => websocket.send(JSON.stringify({ event: inRegisterEvent, uuid: inUUID }));
+    websocket.onmessage = evt => {
+        let msg; try { msg = JSON.parse(evt.data); } catch (e) { return; }
+        if (msg.event === "sendToPropertyInspector" && msg.payload && msg.payload.type === "contacts") gotContacts(msg.payload.contacts, msg.payload.error);
+    };
+    document.getElementById("load").onclick = loadContacts;
+    document.getElementById("pick").onchange = picked;
 }
 </script>
 </body></html>

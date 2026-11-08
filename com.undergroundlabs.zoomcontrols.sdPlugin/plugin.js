@@ -71,6 +71,8 @@ const WINDOW_MODES = {
 // ------------------------------------------------------------------ keys
 // context -> { action, settings }
 const keys = new Map();
+const contactRequests = new Map();   // request id -> { action, context } of the asking settings panel
+let nextRequest = 1;
 const lastDrawn = new Map();
 let state = { zoom: "closed" };
 let helper = null;
@@ -146,7 +148,18 @@ function startHelper() {
         while ((nl = buf.indexOf("\n")) >= 0) {
             const line = buf.slice(0, nl).trim();
             buf = buf.slice(nl + 1);
-            try { state = JSON.parse(line); drawAll(); } catch { /* ignore odd lines */ }
+            let msg;
+            try { msg = JSON.parse(line); } catch { continue; }
+            if (msg.type === "contacts") {
+                // reply to a Speed Dial settings panel that asked for the call-history list
+                const req = contactRequests.get(String(msg.for));
+                contactRequests.delete(String(msg.for));
+                if (req) send({ event: "sendToPropertyInspector", action: req.action, context: req.context,
+                                payload: { type: "contacts", contacts: msg.contacts || [] } });
+                continue;
+            }
+            state = msg;
+            drawAll();
         }
     });
     helper.on("exit", () => {
@@ -178,6 +191,14 @@ ws.on("message", data => {
         lastDrawn.delete(context);
     } else if (event === "keyUp") {
         onPress(context);
+    } else if (event === "sendToPlugin" && payload && payload.cmd === "contacts") {
+        if (!helper) {
+            send({ event: "sendToPropertyInspector", action, context, payload: { type: "contacts", contacts: [], error: "not running" } });
+            return;
+        }
+        const id = String(nextRequest++);
+        contactRequests.set(id, { action, context });
+        helper.stdin.write(`contacts ${id}\n`);
     }
 });
 

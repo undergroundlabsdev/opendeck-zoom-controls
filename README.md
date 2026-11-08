@@ -22,7 +22,7 @@ Works with [OpenDeck](https://github.com/nekename/OpenDeck). Linux only.
 | **Decline Call** | Red while a call is ringing | Decline |
 | **Hang Up** | Red in a meeting or call | Meeting: *Leave meeting* (never ends it for everyone). Phone: *End call* |
 | **Hold Call** | Yellow "On hold" | Hold / unhold a phone call |
-| **Speed Dial** | Your label | Call a phone number through Zoom Phone, or join a meeting by ID (set in the key's settings) |
+| **Speed Dial** | Your label | Call a phone number or extension through Zoom Phone, or join a meeting by ID. The key settings can pick a person from Zoom Phone's call history |
 | **Zoom Button** | Lit when available | Any control below, chosen in the key's settings |
 | **Zoom Window** | | Bring to front, toggle maximize, toggle full screen, minimize (KDE Plasma) |
 | **Open Zoom** | | Start Zoom with accessibility on, or bring it to the front |
@@ -97,6 +97,8 @@ network connections.
   open Zoom panels that still need the mouse (Keypad, Transfer, React, Share).
 - The Camera key is untested on a machine with a camera.
 - Speed Dial phone calls need a Zoom Phone licence; they use Zoom's `zoomphonecall://` link.
+- The Speed Dial picker reads Zoom Phone's call history. Zoom's Contacts tab is drawn by its
+  built-in web view, which publishes nothing to accessibility, so the full contact list cannot be read.
 
 ## License
 
