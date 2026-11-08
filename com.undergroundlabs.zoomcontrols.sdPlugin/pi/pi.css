@@ -1,13 +1,29 @@
-/* Settings pages follow the system light/dark theme. System colours (Canvas, CanvasText,
-   Field, ButtonFace...) always contrast with each other, so text stays readable whatever
-   background OpenDeck shows the page on. */
-:root { color-scheme: light dark; }
-body { font-family: sans-serif; font-size: 13px; margin: 8px; background: Canvas; color: CanvasText; }
-label { display: block; margin: 6px 0 4px; }
-select, input { width: 100%; box-sizing: border-box; padding: 4px; background: Field; color: FieldText;
-                border: 1px solid GrayText; border-radius: 3px; font: inherit; }
-button { width: 100%; padding: 5px; background: ButtonFace; color: ButtonText; border: 1px solid GrayText;
+/* Settings pages: explicit light and dark palettes. Every element sets both its background
+   and its text colour, so nothing depends on the GTK theme's system colours (WebKitGTK,
+   which OpenDeck uses, can mix a light theme's backgrounds with a dark theme's text). */
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --text: #1d1d1f; --muted: #5a5a5a;
+  --field-bg: #ffffff; --field-text: #111111; --border: #8a8a8a;
+  --btn-bg: #e4e4e4; --btn-text: #111111; --btn-hover: #d4d4d4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #1f1f1f; --text: #ececec; --muted: #a8a8a8;
+    --field-bg: #2c2c2c; --field-text: #f0f0f0; --border: #6a6a6a;
+    --btn-bg: #3c3c3c; --btn-text: #f0f0f0; --btn-hover: #4a4a4a;
+  }
+}
+body { font-family: sans-serif; font-size: 13px; margin: 8px; background: var(--bg); color: var(--text); }
+label { display: block; margin: 6px 0 4px; color: var(--text); }
+select, input { width: 100%; box-sizing: border-box; padding: 4px; background: var(--field-bg); color: var(--field-text);
+                border: 1px solid var(--border); border-radius: 3px; font: inherit; }
+option, optgroup { background: var(--field-bg); color: var(--field-text); }
+input::placeholder { color: var(--muted); }
+button { width: 100%; padding: 5px; background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--border);
          border-radius: 3px; cursor: pointer; margin-bottom: 4px; font: inherit; }
-p.note { color: GrayText; font-size: 12px; line-height: 1.4; }
+button:hover { background: var(--btn-hover); }
+p.note { color: var(--muted); font-size: 12px; line-height: 1.4; }
 .row { margin-bottom: 6px; }
 .hide { display: none; }
