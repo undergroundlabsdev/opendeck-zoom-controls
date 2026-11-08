@@ -52,7 +52,9 @@ function picked() {
 function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, inActionInfo) {
     uuid = inUUID;
     try { settings = (JSON.parse(inActionInfo).payload || {}).settings || {}; } catch (e) { settings = {}; }
-    FIELDS.forEach(f => { const el = document.getElementById(f); el.value = settings[f] || (f === "kind" ? "phone" : ""); el.oninput = el.onchange = save; });
+    FIELDS.forEach(f => { const el = document.getElementById(f); el.value = settings[f] || (f === "kind" ? "phone" : ""); el.onchange = save; el.onkeydown = e => { if (e.key === "Enter") save(); }; });
+    // Save on change/Enter, not per keystroke: per-keystroke saves made OpenDeck's settings
+    // frame stop redrawing typed text (WebKitGTK).
     showRows();
     websocket = new WebSocket("ws://localhost:" + inPort);
     try { actionUUID = JSON.parse(inActionInfo).action; } catch (e) {}
