@@ -6,15 +6,16 @@ Ready-to-paste text about the project, from shortest to longest.
 
 > Stream Deck keys for Zoom on Linux that show Zoom's real mute, camera and call state.
 
-## Repository description (GitHub / Forgejo "About", under 350 characters)
+## Repository description (GitHub / Forgejo "About")
 
-> Stream Deck keys for Zoom Workplace on Linux, for OpenDeck. Shows Zoom's real state
-> (muted, camera, hand raised, call ringing) and presses Zoom's own buttons, read
-> through the Linux accessibility bus. No Zoom API, no network, no guessing.
+The OpenAction plugin catalogue requires its entry's description to match the GitHub
+description character for character, so change both together:
+
+> Stream Deck keys for Zoom Workplace on Linux that show Zoom's real state (muted, camera, hand, calls) and press Zoom's own buttons, through AT-SPI
 
 ## Topics / tags
 
-`opendeck` `stream-deck` `streamdeck-plugin` `zoom` `zoom-workplace` `zoom-phone`
+`openaction` (required for the OpenDeck plugin store) `opendeck` `stream-deck` `streamdeck-plugin` `zoom` `zoom-workplace` `zoom-phone`
 `linux` `at-spi` `accessibility` `kde-plasma`
 
 ## One paragraph
