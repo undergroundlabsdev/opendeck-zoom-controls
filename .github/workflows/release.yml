@@ -1,0 +1,25 @@
+# Build the plugin zip and attach it to a GitHub release when a version tag is pushed.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the tag matches manifest.json
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("com.undergroundlabs.zoomcontrols.sdPlugin/manifest.json"))["Version"])')
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME but manifest says $version"; exit 1; }
+      - name: Build
+        run: ./build.sh
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/com.undergroundlabs.zoomcontrols.sdPlugin.zip --title "$GITHUB_REF_NAME" --generate-notes

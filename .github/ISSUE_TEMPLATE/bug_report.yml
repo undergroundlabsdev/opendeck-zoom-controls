@@ -1,0 +1,53 @@
+name: Bug report
+description: A key shows the wrong state, does nothing, or broke after a Zoom update
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Most breakages come from Zoom renaming a button, so the
+        Zoom version matters most. Remove any meeting titles, names or phone numbers
+        you do not want public before posting.
+  - type: input
+    id: zoom
+    attributes:
+      label: Zoom version
+      description: Zoom → Settings → About
+      placeholder: "7.2.1"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: OpenDeck version, distribution and desktop
+      placeholder: "OpenDeck 2.x, Debian 13, KDE Plasma 6.3"
+    validations:
+      required: true
+  - type: input
+    id: key
+    attributes:
+      label: Which key or control
+      placeholder: "Mute, or Zoom Button set to Lock meeting"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: helper
+    attributes:
+      label: Helper output
+      description: |
+        Run `python3 ~/.config/opendeck/plugins/com.undergroundlabs.zoomcontrols.sdPlugin/zoom_helper.py`
+        while reproducing the problem and paste what it prints (Ctrl+C to stop).
+      render: json
+  - type: checkboxes
+    id: a11y
+    attributes:
+      label: Checks
+      options:
+        - label: Zoom was started with accessibility on (with the Open Zoom key or the desktop file from the README)
+        - label: Zoom's interface is in English

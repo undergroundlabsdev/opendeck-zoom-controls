@@ -9,6 +9,8 @@ so a key shows exactly what Zoom shows and stays in sync when you click in Zoom 
 
 Works with [OpenDeck](https://github.com/nekename/OpenDeck). Linux only.
 
+![Key icons: Muted, Live, Cam on, Hand up, Chat, New meeting, Answer, Decline, Hang up, On hold, a speed-dial key, and a greyed-out key outside a meeting](docs/keys.png)
+
 ## Actions
 
 | Action | Shows | Press |
@@ -99,6 +101,14 @@ network connections.
 - Speed Dial phone calls need a Zoom Phone licence; they use Zoom's `zoomphonecall://` link.
 - The Speed Dial picker reads Zoom Phone's call history. Zoom's Contacts tab is drawn by its
   built-in web view, which publishes nothing to accessibility, so the full contact list cannot be read.
+
+## Documentation
+
+- [Troubleshooting](docs/troubleshooting.md): "Restart Zoom", grey keys, running the
+  helper by hand, Speed Dial
+- [How it works](docs/architecture.md): architecture, the helper protocol, adding a
+  control
+- [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
 ## License
 
