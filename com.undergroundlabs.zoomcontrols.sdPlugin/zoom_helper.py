@@ -10,7 +10,8 @@ them on request. plugin.js talks to it over stdin/stdout.
 
 Protocol
   stdout: one JSON object per line whenever something changes:
-          {"zoom": "meeting|nomeeting|noa11y|closed", "<control id>": "<state>", ...}
+          {"zoom": "meeting|nomeeting|noa11y|closed|nopyatspi", "<control id>": "<state>", ...}
+          ("nopyatspi": the python3 AT-SPI bindings are not installed)
           Every control in CONTROLS has a state; "na" means not available right now.
   stdin:  "press <control id>"   press that control
           "window <show|max|full|min>"   raise / maximize / full-screen / minimize Zoom (KDE)
@@ -37,7 +38,14 @@ import sys
 import tempfile
 import time
 
-import pyatspi
+try:
+    import pyatspi
+except ImportError:
+    # Without the AT-SPI bindings nothing can be read or pressed; report "nopyatspi" so the
+    # keys say what to install. Open Zoom, Speed Dial and Zoom Window still work.
+    pyatspi = None
+    print("zoom_helper: python3 AT-SPI bindings missing; install python3-pyatspi "
+          "(Arch: python-atspi)", file=sys.stderr, flush=True)
 
 POLL_S = 1.0
 MAIN_PREFIX = "Zoom Workplace -"         # main window title starts with this
@@ -135,6 +143,8 @@ def zoom_app():
 
 
 def frames():
+    if pyatspi is None:
+        return None
     app = zoom_app()
     if app is None:
         return None
@@ -230,6 +240,8 @@ def blank():
 def scan():
     """Return (state, targets). targets maps control id -> accessible to press."""
     global phone_more
+    if pyatspi is None:
+        return {"zoom": "nopyatspi", **blank()}, {}
     try:
         fs = frames()
         if fs is None:

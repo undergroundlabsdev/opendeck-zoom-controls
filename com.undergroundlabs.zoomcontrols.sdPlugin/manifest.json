@@ -1,6 +1,6 @@
 {
   "Name": "Zoom Controls",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "Author": "alienbaby",
   "Description": "Keys that show Zoom Workplace's real state and press its own buttons on Linux: mute, camera, raise hand, chat, meetings, phone calls and more. Uses Linux accessibility (AT-SPI).",
   "Category": "Zoom Controls",

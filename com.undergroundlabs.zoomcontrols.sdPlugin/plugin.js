@@ -47,8 +47,10 @@ const IDLE = new Set(["na", "idle", "none"]);
 const PRESSABLE = {
     answer: ["ringing"], decline: ["ringing"], hangup: ["active"], newmeeting: ["ready"],
 };
-const ZOOM_NOTE = { nomeeting: "No meeting", noa11y: "Restart\nZoom" };
+const ZOOM_NOTE = { nomeeting: "No meeting", noa11y: "Restart\nZoom", nopyatspi: "Install\npyatspi", nopython: "Install\npython3" };
 const MEETING_GROUPS = new Set(["Meeting", "Meeting (More menu)", "Host tools"]);
+// missing software: every Zoom-state key says so, not just meeting keys
+const SETUP_NEEDED = new Set(["nopyatspi", "nopython"]);
 
 function look(control, value) {
     const c = CONTROLS[control] || { title: control, icon: null, group: "" };
@@ -62,7 +64,8 @@ function look(control, value) {
     names.push(IDLE.has(value) ? "zg-na" : "zg-ready");
     const image = names.map(img).find(Boolean);
     let title = (STATE_TITLES[control] || {})[value] || c.title;
-    if (IDLE.has(value) && MEETING_GROUPS.has(c.group) && ZOOM_NOTE[state.zoom]) title = ZOOM_NOTE[state.zoom];
+    if (IDLE.has(value) && ZOOM_NOTE[state.zoom] && (MEETING_GROUPS.has(c.group) || SETUP_NEEDED.has(state.zoom)))
+        title = ZOOM_NOTE[state.zoom];
     return { image, title };
 }
 
@@ -99,7 +102,7 @@ function draw(context, force = false) {
         const label = (st.label || "").trim() || (st.kind === "meeting" ? "Meeting" : "Speed dial");
         shown = { image: img(st.kind === "meeting" ? "zsd-meeting" : "zsd-phone"), title: label };
     } else if (id === "open") {
-        shown = { image: img("zl-ready"), title: state.zoom === "closed" ? "Open Zoom" : "Zoom" };
+        shown = { image: img("zl-ready"), title: state.zoom === "closed" || SETUP_NEEDED.has(state.zoom) ? "Open Zoom" : "Zoom" };
     } else {
         const control = controlFor(k);
         if (!control) return;
@@ -143,9 +146,12 @@ function speedDialCommand(st) {
 
 // ------------------------------------------------------------------ helper process
 function startHelper() {
-    helper = spawn("python3", ["-u", path.join(__dirname, "zoom_helper.py")], { stdio: ["pipe", "pipe", "inherit"] });
+    const child = spawn("python3", ["-u", path.join(__dirname, "zoom_helper.py")], { stdio: ["pipe", "pipe", "inherit"] });
+    helper = child;
+    // a write to a helper that has just died must not crash the plugin
+    child.stdin.on("error", () => {});
     let buf = "";
-    helper.stdout.on("data", chunk => {
+    child.stdout.on("data", chunk => {
         buf += chunk;
         let nl;
         while ((nl = buf.indexOf("\n")) >= 0) {
@@ -165,12 +171,16 @@ function startHelper() {
             drawAll();
         }
     });
-    helper.on("exit", () => {
+    // restart if it ever dies; "error" (python3 not found) may come with or without "exit"
+    const gone = zoom => {
+        if (helper !== child) return;
         helper = null;
-        state = { zoom: "closed" };
+        state = { zoom };
         drawAll();
-        setTimeout(startHelper, 3000);      // restart if it ever dies
-    });
+        setTimeout(startHelper, 3000);
+    };
+    child.on("exit", () => gone("closed"));
+    child.on("error", err => gone(err.code === "ENOENT" ? "nopython" : "closed"));
 }
 
 // ------------------------------------------------------------------ OpenDeck connection

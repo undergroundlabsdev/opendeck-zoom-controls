@@ -51,8 +51,11 @@ The helper prints one JSON line whenever the state changes:
 {"zoom": "meeting", "mute": "muted", "video": "off", "hand": "down", "answer": "idle", ...}
 ```
 
-`zoom` is `meeting`, `nomeeting`, `noa11y` (Zoom is running without accessibility) or
-`closed`. Every control has a state; `na` means not available right now.
+`zoom` is `meeting`, `nomeeting`, `noa11y` (Zoom is running without accessibility),
+`closed`, or `nopyatspi` (the Python AT-SPI bindings are not installed; the helper keeps
+running so Open Zoom, Speed Dial and Zoom Window still work). If `python3` itself cannot be
+started, `plugin.js` sets `nopython`. Every control has a state; `na` means not available
+right now.
 
 If Zoom redraws while it is being walked, objects vanish mid-scan. The helper then
 reports nothing for that cycle, so the keys keep their last good state instead of
@@ -86,7 +89,8 @@ building the link. Zoom is always started with an argument list, never through a
 
 Titles come from `STATE_TITLES` in `plugin.js` (such as "Muted" / "Live"), falling back
 to the title in `controls.json`. Meeting keys show "No meeting", or "Restart Zoom" when
-Zoom is running without accessibility. A key is only redrawn when its image or title
+Zoom is running without accessibility. Every Zoom key shows "Install pyatspi" or
+"Install python3" when that is missing. A key is only redrawn when its image or title
 actually changes.
 
 Pressing a key that has nothing to do (for example Answer when nothing is ringing)

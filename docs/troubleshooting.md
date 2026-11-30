@@ -1,5 +1,25 @@
 # Troubleshooting
 
+## Keys say "Install pyatspi"
+
+Python's AT-SPI bindings are missing, so the plugin cannot see Zoom. Install them and
+the keys come back within a few seconds; there is no need to restart OpenDeck:
+
+```sh
+sudo apt install python3-pyatspi     # Debian, Ubuntu, Mint, Pop!_OS
+sudo dnf install python3-pyatspi     # Fedora
+sudo pacman -S python-atspi          # Arch, Manjaro
+```
+
+They must be installed for the system's `python3` (the first `python3` on OpenDeck's
+`PATH`). If you use a Python version manager such as pyenv or conda, check with
+`python3 -c "import pyatspi"`.
+
+## Keys say "Install python3"
+
+OpenDeck could not find `python3` on its `PATH`. Install Python 3 from your
+distribution, then the AT-SPI bindings above.
+
 ## Keys say "Restart Zoom"
 
 Zoom is running but was started without accessibility, so it publishes no buttons.
@@ -17,8 +37,6 @@ tr '\0' '\n' < /proc/$(pgrep -f /opt/zoom/zoom | head -1)/environ | grep QT_LINU
 
 - Is Zoom installed at `/opt/zoom/zoom`? The helper looks for that path to tell
   whether Zoom is running.
-- Are the AT-SPI Python bindings installed? Run `python3 -c "import pyatspi"`; if
-  it fails, install `python3-pyatspi` (Debian/Ubuntu/Fedora) or `python-atspi` (Arch).
 - Is the accessibility bus running? On most desktops it starts on its own. If
   `busctl --user list | grep a11y` shows nothing, install `at-spi2-core`.
 

@@ -3,6 +3,15 @@
 All notable changes to this project are listed here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-11-30
+
+- Keys say **"Install pyatspi"** when Python's AT-SPI bindings are missing, instead of
+  staying grey with no explanation. Open Zoom, Speed Dial and Zoom Window keep working.
+- Keys say **"Install python3"** when `python3` cannot be found, and the plugin no
+  longer risks crashing in that case.
+- README: installing the AT-SPI bindings is now the first install step, with commands
+  for Debian/Ubuntu, Fedora and Arch.
+
 ## [1.0.0] - 2026-11-30
 
 First release.

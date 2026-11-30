@@ -57,6 +57,33 @@ has nothing to do flashes the alert icon.
 - KDE Plasma for the **Zoom Window** action (it uses a KWin script); everything else
   works on any desktop
 
+## Install
+
+1. **Install Python's accessibility bindings.** The plugin reads Zoom through them, and
+   OpenDeck does not install them for you:
+
+   ```sh
+   sudo apt install python3-pyatspi     # Debian, Ubuntu, Mint, Pop!_OS
+   sudo dnf install python3-pyatspi     # Fedora
+   sudo pacman -S python-atspi          # Arch, Manjaro
+   ```
+
+   Without them every Zoom key says **"Install pyatspi"**.
+
+2. **Install the plugin**, one of:
+   - From a [release](https://github.com/undergroundlabsdev/opendeck-zoom-controls/releases):
+     download `com.undergroundlabs.zoomcontrols.sdPlugin.zip` and install it from
+     OpenDeck's Plugins tab.
+   - From source:
+
+     ```sh
+     ./install.sh      # copies the plugin into ~/.config/opendeck/plugins, then restart OpenDeck
+     ./build.sh        # builds dist/com.undergroundlabs.zoomcontrols.sdPlugin.zip
+     ```
+
+3. **Start Zoom with accessibility on**: press the **Open Zoom** key, or set it up
+   permanently as described in the next section.
+
 ## Setup: start Zoom with accessibility on
 
 Zoom only publishes its buttons when started with `QT_LINUX_ACCESSIBILITY_ALWAYS_ON=1`.
@@ -72,16 +99,6 @@ If Zoom was started without it, keys say **"Restart Zoom"**.
   ```
 
   This only affects Zoom; it does not turn on accessibility for other apps.
-
-## Install
-
-From a [release](https://github.com/undergroundlabsdev/opendeck-zoom-controls/releases): download `com.undergroundlabs.zoomcontrols.sdPlugin.zip` and install it from
-OpenDeck's plugin page. From source:
-
-```sh
-./install.sh      # copies the plugin into ~/.config/opendeck/plugins, then restart OpenDeck
-./build.sh        # builds dist/com.undergroundlabs.zoomcontrols.sdPlugin.zip
-```
 
 ## How it works
 
