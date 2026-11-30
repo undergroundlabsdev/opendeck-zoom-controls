@@ -75,7 +75,7 @@ If Zoom was started without it, keys say **"Restart Zoom"**.
 
 ## Install
 
-From a release: download `com.undergroundlabs.zoomcontrols.sdPlugin.zip` and install it from
+From a [release](https://github.com/undergroundlabsdev/opendeck-zoom-controls/releases): download `com.undergroundlabs.zoomcontrols.sdPlugin.zip` and install it from
 OpenDeck's plugin page. From source:
 
 ```sh

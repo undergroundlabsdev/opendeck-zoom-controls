@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Troubleshooting guide
+    url: https://github.com/undergroundlabsdev/opendeck-zoom-controls/blob/main/docs/troubleshooting.md
+    about: Common problems ("Restart Zoom", grey keys, Speed Dial) and how to fix them.

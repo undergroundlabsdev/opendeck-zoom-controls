@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (C) 2026 alienbaby <undergroundlabsdev at protonmail dot com>
+
 // Shared property-inspector glue: fills <select id="choice"> and saves it as settings[KEY].
 let websocket = null, uuid = null, settings = {};
 function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, inActionInfo) {

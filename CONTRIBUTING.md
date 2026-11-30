@@ -18,7 +18,7 @@ phone numbers you do not want public.
 
 ```sh
 sudo apt install python3-pyatspi accerciser   # accerciser is optional, for browsing Zoom's UI
-git clone <this repository>
+git clone https://github.com/undergroundlabsdev/opendeck-zoom-controls.git
 cd opendeck-zoom-controls
 ./install.sh                                  # copy into OpenDeck's plugin folder
 ```

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (C) 2026 alienbaby <undergroundlabsdev at protonmail dot com>
 """Zoom Controls helper: reads and presses Zoom Workplace's own buttons through AT-SPI.
 
 Zoom for Linux has no API for its mute state or meeting controls, but its Qt UI

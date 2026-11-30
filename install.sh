@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (C) 2026 alienbaby <undergroundlabsdev at protonmail dot com>
 # Copy the plugin into OpenDeck's plugin folder (restart OpenDeck afterwards).
 set -e
 cd "$(dirname "$0")"

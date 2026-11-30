@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (C) 2026 alienbaby <undergroundlabsdev at protonmail dot com>
+
 // Zoom Controls for OpenDeck (Linux).
 // Keys that show Zoom Workplace's real state and press its own buttons. A Python helper
 // (zoom_helper.py) reads Zoom through AT-SPI accessibility; this file talks to OpenDeck.

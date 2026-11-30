@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: MIT
+   Copyright (C) 2026 alienbaby <undergroundlabsdev at protonmail dot com> */
 /* Settings pages: explicit light and dark palettes. Every element sets both its background
    and its text colour, so nothing depends on the GTK theme's system colours (WebKitGTK,
    which OpenDeck uses, can mix a light theme's backgrounds with a dark theme's text). */
